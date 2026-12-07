@@ -139,7 +139,6 @@ print(comparison_table.round(3).to_string(index=False))
 # ax.legend(title="Victory Status", bbox_to_anchor=(1.02, 1), loc="upper left")
 # plt.xticks(rotation=0)
 # plt.tight_layout()
-# plt.savefig('C:/Andmeteadus/graaf1.pdf')
 # plt.show()
 
 #----------------------------------------------------------------------------- Win and draw rates across top 15 openings
