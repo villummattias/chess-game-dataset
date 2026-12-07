@@ -56,7 +56,7 @@ if "time_format" in df.columns:
   print("\nBreakdown by time_format and rated:")
   print(tc_stats.round(3))
 
-# Baseline row (all games, unbroken down)
+# Baseline row
 baseline_row = pd.DataFrame({
     "segment": ["Baseline (All Games)"],
     "games": [len(df)],
@@ -66,7 +66,7 @@ baseline_row = pd.DataFrame({
     "median_turns": [df["turns"].median()],
 })
 
-# Method rows: top openings (e.g., >= 100 games) side by side with the baseline
+#top openings side by side with the baseline
 min_n = 100
 vc = df["opening_name"].value_counts()
 top_openings = vc[vc >= min_n].head(6).index
@@ -90,12 +90,12 @@ comparison_table = pd.concat([baseline_row, method_rows], ignore_index=True)
 print(comparison_table.round(3).to_string(index=False))
 
 #----------------------------------------------------------------------------Game outcome on number of moves made
-# Group games into turn brackets
+# # Group games into turn brackets
 # bins = [0, 20, 40, 60, 80, 100, 120, float("inf")]
 # labels = ["1–20", "21–40", "41–60", "61–80", "81–100", "101–120", "121+"]
 # turn_bins = pd.cut(df["turns"], bins=bins, labels=labels)
 
-# # Calculate outcome shares within each move-count bracket
+# # Calculate outcome shares within each bracket
 # status_order = ["resign", "mate", "outoftime", "draw"]
 # existing_statuses = [
 #     s for s in status_order if s in df["victory_status"].dropna().unique()
@@ -425,6 +425,7 @@ print(comparison_table.round(3).to_string(index=False))
 # plt.tight_layout()
 # plt.show()
 
+#---------------------------------------------------------------------------------- how many moves of theory do players play
 df_ply = df.dropna(subset=["opening_ply", "white_rating", "black_rating"]).copy()
 df_ply["avg_rating"] = df_ply[["white_rating", "black_rating"]].mean(axis=1)
 
