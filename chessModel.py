@@ -10,6 +10,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 df = pd.read_csv('C:/Andmeteadus/archive/games_cleaned.csv')
 
+# known before the match starts
 model_df = df.dropna(subset=["winner", "white_rating", "black_rating"]).copy()
 model_df["rating_diff_white"] = (
     model_df["white_rating"] - model_df["black_rating"]
@@ -25,11 +26,12 @@ cat_features = [
 
 X = model_df[num_features + cat_features]
 y = model_df["winner"]
-
+# Train / test split
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
 
+# Preprocessing + Logistic Regression pipeline
 preprocessor = ColumnTransformer(
     transformers=[
         (
@@ -58,7 +60,7 @@ clf = Pipeline([
 
 clf.fit(X_train, y_train)
 y_pred = clf.predict(X_test)
-
+# Evaluate against majority class
 majority_class = y_train.mode()[0]
 baseline_acc = (y_test == majority_class).mean()
 model_acc = accuracy_score(y_test, y_pred)
